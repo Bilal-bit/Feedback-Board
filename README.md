@@ -97,6 +97,21 @@ Keep `stripe listen` running in a second terminal so checkout webhooks reach you
 
 **Try the realtime demo:** open a public board (`/b/your-slug`) in two browser windows and upvote in one — the count updates in the other instantly.
 
+### 5. (Optional) Seed demo data
+
+To populate a demo company, a public board, and sample posts/votes/comments for screenshots:
+
+```bash
+npm run seed
+```
+
+This uses your service-role key to create a few demo auth users and a Pro company. After it runs:
+
+- **Public board:** `/b/acme-roadmap`
+- **Log in as:** `demo@feedbackboard.dev` / `demo123456`
+
+The script is **idempotent** — re-running wipes the previous demo company and recreates it. (For a portfolio demo you may want to delete these users afterward in **Supabase → Authentication → Users**.)
+
 ---
 
 ## 💳 Testing Stripe checkout
@@ -144,6 +159,7 @@ Keep `stripe listen` running in a second terminal so checkout webhooks reach you
 | `npm run start` | Run the production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | `tsc --noEmit` |
+| `npm run seed` | Seed demo company/board/posts (needs service-role key) |
 | `npm run stripe:listen` | Forward Stripe webhooks to localhost |
 
 ---
